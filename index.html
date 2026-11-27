@@ -1,0 +1,851 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>まとまるん｜会議をその場で図にするサービス</title>
+  <meta name="description" content="録音して、いつも通り話すだけ。会議が終わった時点で、決定事項とやることの一覧ができています。">
+  <meta name="theme-color" content="#03050a">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&amp;family=Shippori+Mincho+B1:wght@600&amp;family=Zen+Kaku+Gothic+New:wght@400;500;700&amp;display=swap">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="hero.css">
+  <link rel="stylesheet" href="sections.css">
+  <link rel="stylesheet" href="diagrams.css">
+</head>
+<body>
+  <a class="skip" href="#main">本文へ移動</a>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="logo-mark" viewBox="0 0 28 28">
+      <circle cx="14" cy="14" r="5" fill="#3e71f0"/>
+      <path d="M14 9V3.5M18.5 16.5l5 3.5M9.5 16.5l-5 3.5" stroke="#86b4ff" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+      <circle cx="14" cy="3.5" r="2.4" fill="#eef3ff"/>
+      <circle cx="23.8" cy="20.2" r="2.4" fill="#eef3ff"/>
+      <circle cx="4.2" cy="20.2" r="2.4" fill="#eef3ff"/>
+    </symbol>
+  </svg>
+
+  <header class="header" data-header>
+    <a class="logo" href="#top">
+      <svg aria-hidden="true"><use href="#logo-mark"/></svg><span>まとまるん</span>
+    </a>
+    <nav class="nav" aria-label="ページ内の移動">
+      <a href="#how">使い方</a>
+      <a href="#features">機能</a>
+      <a href="#results">導入効果</a>
+      <a href="#price">料金</a>
+      <a href="#faq">よくある質問</a>
+    </nav>
+    <div class="header__end">
+      <button class="header__login" type="button" data-demo>ログイン</button>
+      <button class="btn btn--light" type="button" data-demo>無料で試す</button>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
+        <i></i><i></i><i></i><span class="sr-only">メニュー</span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="menu" id="menu" aria-label="メニュー">
+    <a href="#how">使い方</a>
+    <a href="#features">機能</a>
+    <a href="#results">導入効果</a>
+    <a href="#price">料金</a>
+    <a href="#faq">よくある質問</a>
+    <button type="button" data-demo>ログイン</button>
+  </nav>
+
+  <main id="main">
+
+    <!-- ========== トップ ========== -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <picture class="hero__still">
+        <source media="(max-width: 760px)" srcset="hero-sp.webp">
+        <img src="hero-pc.webp" alt="">
+      </picture>
+      <canvas class="hero__canvas" data-scene="hero" aria-hidden="true"></canvas>
+
+      <div class="hero__area" aria-hidden="true">
+        <div class="hero__stage" data-stage>
+          <!-- --x,--y: PCの座標 / --px,--py: スマホの座標(枝の先の位置) -->
+          <span class="topic topic--above" style="--x:720; --y:128; --px:205; --py:128; --c:#8599ff">予算</span>
+          <span class="topic" style="--x:1042; --y:205; --px:306; --py:198; --c:#ac88fb">告知の方法</span>
+          <span class="topic topic--done" style="--x:1128; --y:428; --px:277; --py:404; --c:#4dc2f0">公開日は3月1日<b class="topic__badge">決定</b></span>
+          <span class="topic" style="--x:968; --y:578; --px:238; --py:478; --c:#b08cff">次回の予定</span>
+          <span class="topic topic--left" style="--x:470; --y:578; --px:88; --py:432; --c:#3fc9ff">担当を決める</span>
+          <span class="topic topic--left" style="--x:312; --y:424; --px:50; --py:300; --c:#ad88fb">料金</span>
+          <span class="topic topic--left topic--above" style="--x:402; --y:200; --px:98; --py:172; --c:#6e9bff">対象のお客さま</span>
+          <div class="core">
+            <svg class="core__mic" viewBox="0 0 52 52" fill="none" stroke="#fff" stroke-width="3.46" stroke-linecap="round">
+              <rect x="19.47" y="6.48" width="12.98" height="23.8" rx="6.49"/>
+              <path d="M11.89 24.87c0 7.79 6.28 14.07 14.07 14.07s14.06-6.28 14.06-14.07M25.96 38.94v6.49m-6.49 0h12.98"/>
+            </svg>
+            <p class="core__rec"><i class="rec-dot"></i>録音中 24:18</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__copy">
+        <p class="hero__eyebrow">会議をその場で図にするサービス「まとまるん」</p>
+        <h1 class="hero__title" id="hero-title">
+          <em><span><i class="open">「</i>で<i class="k">、</i>何が</span><br class="sp"><span>決まったの？<i class="k">」</i></span></em><span>が<i class="k pc">、</i></span><br class="sp"><span>なくなる<i class="k">。</i></span>
+        </h1>
+        <p class="hero__lead">
+          録音して、いつも通り話すだけ。<span class="pc">会話はその場で図になり、決まった話から消えていきます。</span><br>
+          会議が終わった時点で、決定事項と<br class="sp">やることの一覧ができています。
+        </p>
+        <div class="hero__actions">
+          <button class="btn btn--primary" type="button" data-demo>14日間無料で試す</button>
+          <a class="btn btn--ghost" href="#how">使い方を見る</a>
+        </div>
+        <p class="hero__note">初期費用0円・カードの登録は不要です</p>
+      </div>
+    </section>
+
+    <!-- ========== 数字 ========== -->
+    <section class="sec stats" aria-label="まとまるんの数字（デモ用の架空の値）">
+      <picture class="sec__bg"><source media="(max-width: 760px)" srcset="mist-stats-sp.webp"><img src="mist-stats-pc.webp" alt="" loading="lazy" decoding="async"></picture>
+      <div class="wrap">
+        <ul class="stats__list">
+          <li><p class="stats__num">412<small>社</small></p><p>導入している会社</p></li>
+          <li><p class="stats__num">18.6<small>万件</small></p><p>記録した会議</p></li>
+          <li><p class="stats__num">84<small>%減</small></p><p>議事録づくりの時間<br>1回38分が6分に</p></li>
+          <li><p class="stats__num">98.8<small>%</small></p><p>毎月の継続率</p></li>
+        </ul>
+        <p class="note">※この4つの数値は、デモ用の架空の値です。</p>
+      </div>
+    </section>
+
+    <!-- ========== こんな会議になっていませんか ========== -->
+    <section class="sec problem" aria-labelledby="problem-title">
+      <picture class="sec__bg"><source media="(max-width: 760px)" srcset="mist-problem-sp.webp"><img src="mist-problem-pc.webp" alt="" loading="lazy" decoding="async"></picture>
+      <div class="wrap">
+        <header class="head">
+          <h2 id="problem-title">こんな会議に<br class="sp">なっていませんか</h2>
+          <p>ちゃんと話し合ったのに、<br class="sp">何が決まったのかはっきりしない。<br class="sp">そんな会議で起きがちな、3つの場面です。</p>
+        </header>
+
+        <figure class="research">
+          <ul class="card">
+            <li><p class="research__num"><small>週</small>6<small>時間</small></p><p>係長クラスが社内会議に使う時間（平均）</p></li>
+            <li><p class="research__num">23.3<small>%</small></p><p>一般社員が「ムダだ」と感じている<br class="pc">社内会議の割合</p></li>
+            <li><p class="research__num"><small>約</small>2<small>億円</small></p><p>1,500人規模の会社で、ムダな社内会議により<br class="pc">1年間に失われる金額（推計）</p></li>
+          </ul>
+          <figcaption class="note">出典：パーソル総合研究所・中原淳「長時間労働に関する実態調査」（2017年9月・2018年3月実施）</figcaption>
+        </figure>
+
+        <div class="scenes">
+          <article class="scene card">
+            <div class="scene__text">
+              <p class="scene__who"><span class="avatar">佐</span>佐藤さん　会議の41分ごろ</p>
+              <h3>「それ、さっき<br>決まりませんでした？」</h3>
+              <p>どこまで決まったかが見えないまま進むので、<br class="pc">同じ話に何度も戻って、時間だけが過ぎます。</p>
+              <div class="answer"><small>まとまるんなら</small><b>決まった話は図から消えるので、<br class="sp">次の話に進める</b></div>
+            </div>
+            <div class="art scene__art scene__art--violet" role="img" aria-label="60分の会議で、料金の話を12分、27分、41分の3回くり返した例">
+              <div class="art__inner" data-fit="560" data-fit-sp="330">
+                <p class="at cap" style="--x:28;--y:24">60分の会議で「料金」の話をした回数（例）</p>
+                <svg class="art-pc" viewBox="0 0 560 420" fill="none">
+                  <path d="M105 317.7C130 204.8 245 204.8 280 317.7M280 317.7C310 204.8 425 204.8 455 317.7" stroke="#ad8afb" stroke-width="1.4" stroke-dasharray="3 5"/>
+                  <path d="M271 306l9 12 3-15M446 306l9 12 3-15" stroke="#ad8afb" stroke-width="1.4"/>
+                  <path d="M40 330H520" stroke="#2c2948" stroke-width="2"/>
+                  <g fill="#7843eb" stroke="#ad8afb" stroke-width="1.5"><circle cx="105" cy="330" r="8.5"/><circle cx="280" cy="330" r="8.5"/><circle cx="455" cy="330" r="8.5"/></g>
+                </svg>
+                <svg class="art-sp" viewBox="0 0 330 302" fill="none">
+                  <path d="M49 54v224" stroke="#2c2948" stroke-width="2"/>
+                  <path d="M43 89C6 104 6 144 43 160M43 172C6 187 6 227 43 243" stroke="#ad8afb" stroke-width="1.4" stroke-dasharray="3 5"/>
+                  <g fill="#7843eb" stroke="#ad8afb" stroke-width="1.5"><circle cx="49" cy="83" r="6.5"/><circle cx="49" cy="166" r="6.5"/><circle cx="49" cy="249" r="6.5"/></g>
+                </svg>
+                <p class="at said" style="--x:28;--y:92"><small>1回目<span class="sp">　12分</span></small>料金、どうしましょう</p>
+                <p class="at said" style="--x:190;--y:148"><small>2回目<span class="sp">　27分</span></small>料金の話なんですが</p>
+                <p class="at said said--last" style="--x:358;--y:92"><small>3回目<span class="sp">　41分</span></small>料金は決まりました？</p>
+                <p class="at time" style="--x:105;--y:352">12分</p>
+                <p class="at time" style="--x:280;--y:352">27分</p>
+                <p class="at time" style="--x:455;--y:352">41分</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="scene scene--flip card">
+            <div class="scene__text">
+              <p class="scene__who"><span class="avatar avatar--blue">鈴</span>鈴木さん　会議の翌日</p>
+              <h3>「結局、どっちに<br>なったんでしたっけ」</h3>
+              <p>同じ場にいたのに、メモの日付が食い違う。<br class="pc">翌日は、確認の連絡から始まります。</p>
+              <div class="answer"><small>まとまるんなら</small><b>「決まったこと」の一覧は、<br class="sp">全員で同じ1つ</b></div>
+            </div>
+            <div class="art scene__art scene__art--blue" role="img" aria-label="同じ会議の3人のメモで、公開日が3通りに食い違っている例">
+              <div class="art__inner" data-fit="560" data-fit-sp="330">
+                <p class="at cap" style="--x:28;--y:24">同じ会議の、3人のメモ（例）</p>
+                <div class="at memo" style="--x:24;--y:56;--r:-4deg"><small>田中さんのメモ</small><p>・対象は今のお客さま</p><b>公開は3月1日</b><p>・申込みはフォーム</p></div>
+                <div class="at memo memo--violet" style="--x:292;--y:62;--r:5deg"><small>鈴木さんのメモ</small><p>・告知はメールから</p><b>公開は3月15日ごろ</b><p>・料金表をつくる</p></div>
+                <div class="at memo memo--violet" style="--x:150;--y:246;--r:-1deg"><small>高橋さんのメモ</small><p>・予算は10万円まで</p><b>公開日は次回決める</b><p>・担当を確認</p></div>
+                <p class="at flag" style="--x:430;--y:318">公開日が3つ</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="scene card">
+            <div class="scene__text">
+              <p class="scene__who"><span class="avatar">高</span>高橋さん（メモ担当）　会議の終わりぎわ</p>
+              <h3>「すみません、メモしていて<br>聞けていなくて」</h3>
+              <p>議事録の担当は、書くことで手一杯。<br class="pc">意見があっても、言えないまま終わります。</p>
+              <div class="answer"><small>まとまるんなら</small><b>記録は自動。担当だった人も、<br class="sp">発言する側に回れる</b></div>
+            </div>
+            <div class="art scene__art scene__art--violet" role="img" aria-label="発言した時間の割合の例。佐藤さん42%、田中さん33%、鈴木さん22%、メモ担当の高橋さんは3%">
+              <div class="art__inner" data-fit="560" data-fit-sp="330">
+                <p class="at cap" style="--x:28;--y:24">発言した時間の割合（例）</p>
+                <ul class="talk">
+                  <li style="--v:370"><span class="avatar">佐</span><span>佐藤さん</span><i></i><b>42%</b></li>
+                  <li style="--v:290"><span class="avatar">田</span><span>田中さん</span><i></i><b>33%</b></li>
+                  <li style="--v:194"><span class="avatar">鈴</span><span>鈴木さん</span><i></i><b>22%</b></li>
+                  <li class="talk__low" style="--v:26"><span class="avatar">高</span><span>高橋さん</span><i></i><b>3%</b></li>
+                </ul>
+                <div class="at note-box" style="--x:28;--y:312"><small>高橋さんの手元のメモ</small><p>料金は年払いだと2か月分お得に、あと<i class="caret"></i></p></div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 会議中の画面 ========== -->
+    <section class="sec product" aria-labelledby="product-title">
+      <picture class="sec__bg product__still">
+        <source media="(max-width: 760px)" srcset="mist-product-sp.webp">
+        <img src="voice-product.webp" alt="" loading="lazy" decoding="async">
+      </picture>
+      <canvas class="sec__canvas product__canvas" data-scene="product" aria-hidden="true"></canvas>
+      <div class="wrap">
+        <header class="head">
+          <p class="label" style="--c:#9fb4ff">会議中の画面</p>
+          <h2 id="product-title">あと何を決めるか、<br class="sp">全員の画面に出ている</h2>
+          <p>決まった話は<span class="pc">右の</span>一覧へ移り、図には<br class="sp">これから話すことだけが残ります。<span class="pc">担当と期限も、会話から拾って並べます。</span></p>
+        </header>
+
+        <div class="app-frame">
+          <div class="app" data-fit="1200" data-fit-narrow="984" data-fit-desktop data-demo-map>
+            <div class="app__bar">
+              <div class="app__title">
+                <span class="logo"><svg aria-hidden="true"><use href="#logo-mark"/></svg><span>まとまるん</span></span>
+                <span class="app__slash">／</span>
+                <b>春の新プラン打ち合わせ</b>
+                <span class="app__rec"><i class="rec-dot"></i>録音中 24:18</span>
+              </div>
+              <div class="app__members" aria-hidden="true">
+                <span class="app__faces"><i>佐</i><i>田</i><i>鈴</i><i>高</i></span>
+                <span class="app__share">共有</span>
+              </div>
+            </div>
+
+            <div class="app__body">
+              <div class="app__meetings" aria-hidden="true">
+                <p>会議</p>
+                <ul>
+                  <li class="is-current"><b>春の新プラン打ち合わせ</b><span>今日・録音中</span></li>
+                  <li><b>定例会議</b><span>11月24日・決定4件</span></li>
+                  <li><b>企画のアイデア出し</b><span>11月20日・決定2件</span></li>
+                  <li><b>原稿の確認</b><span>11月17日・決定5件</span></li>
+                  <li><b>採用の打ち合わせ</b><span>11月13日・決定3件</span></li>
+                </ul>
+              </div>
+
+              <!-- PCの図(684×580の座標) -->
+              <div class="map map--pc">
+                <div class="map__inner">
+                  <svg viewBox="0 0 684 580" fill="none" aria-hidden="true">
+                    <g stroke-width="1.6">
+                      <path data-line="budget" stroke="#8599ff" d="M300 290V130"/>
+                      <path data-leaf="budget" stroke="#8599ff" opacity=".6" d="M300 130C232.5 130 232.5 60 165 60M300 130C367.5 130 367.5 62 435 62"/>
+                      <path data-line="price" stroke="#ad88fb" d="M300 290C212.5 290 212.5 270 125 270"/>
+                      <path data-leaf="price" stroke="#ad88fb" opacity=".6" d="M125 270C125 222.5 95 222.5 95 175M125 270C125 322.5 92 322.5 92 375"/>
+                      <path data-line="notice" stroke="#ac88fb" d="M300 290C385 290 385 185 470 185"/>
+                      <path data-leaf="notice" stroke="#ac88fb" opacity=".6" d="M470 185C532.5 185 532.5 115 595 115M470 185C530 185 530 245 590 245"/>
+                      <path data-line="owner" stroke="#3fc9ff" d="M300 290C300 370 175 370 175 450"/>
+                      <path data-leaf="owner" stroke="#3fc9ff" opacity=".6" d="M175 450C175 487.5 110 487.5 110 525M175 450C222.5 450 222.5 525 270 525"/>
+                      <path data-line="next" stroke="#b08cff" d="M300 290C300 385 405 385 405 480"/>
+                      <path data-release stroke="#4dc2f0" opacity=".7" stroke-dasharray="3 5" d="M300 290C387.5 290 387.5 385 475 385"/>
+                      <path data-release stroke="#4dc2f0" d="M475 385H640"/>
+                    </g>
+                  </svg>
+                  <span class="node node--center" style="--x:300;--y:290">春の新プラン</span>
+                  <button type="button" class="node" data-topic="budget" style="--x:300;--y:130;--c:#8599ff;--dot:#4766ff">予算</button>
+                  <span class="leaf" data-leaf="budget" style="--x:165;--y:60;--c:#8599ff">上限は10万円</span>
+                  <span class="leaf" data-leaf="budget" style="--x:436;--y:62;--c:#8599ff">広告は少額から</span>
+                  <button type="button" class="node node--active" data-topic="price" style="--x:126;--y:270;--c:#ad88fb;--dot:#b9a6ff">料金</button>
+                  <span class="leaf" data-leaf="price" style="--x:95;--y:175;--c:#ad88fb">月額3,000円</span>
+                  <span class="leaf" data-leaf="price" style="--x:93;--y:375;--c:#ad88fb">年払いは割引</span>
+                  <button type="button" class="node" data-topic="notice" style="--x:471;--y:185;--c:#ac88fb;--dot:#9d73fb">告知の方法</button>
+                  <span class="leaf" data-leaf="notice" style="--x:595;--y:115;--c:#ac88fb">Instagram</span>
+                  <span class="leaf" data-leaf="notice" style="--x:591;--y:245;--c:#ac88fb">メール</span>
+                  <button type="button" class="node" data-topic="owner" style="--x:176;--y:450;--c:#3fc9ff;--dot:#3fc9ff">担当を決める</button>
+                  <span class="leaf" data-leaf="owner" style="--x:110;--y:525;--c:#3fc9ff">田中さん</span>
+                  <span class="leaf" data-leaf="owner" style="--x:270;--y:525;--c:#3fc9ff">高橋さん</span>
+                  <span class="node node--leaving" data-release style="--x:475;--y:385;--c:#4dc2f0;--dot:#4dc2f0">公開日は3月1日</span>
+                  <button type="button" class="node" data-topic="next" style="--x:406;--y:480;--c:#b08cff;--dot:#b08cff">次回の予定</button>
+                  <span class="map__tag" data-release style="--x:604;--y:422">決定。右の一覧へ →</span>
+                  <p class="map__rest">残りの話題 <b data-rest>5</b></p>
+                </div>
+              </div>
+
+              <!-- スマホの図(348×330の座標) -->
+              <div class="map map--sp">
+                <div class="map__inner" data-fit="348">
+                  <svg viewBox="0 0 348 330" fill="none" aria-hidden="true">
+                    <g stroke-width="1.6">
+                      <path data-line="budget" stroke="#8599ff" d="M174 160C174 108 88 108 88 56"/>
+                      <path data-line="notice" stroke="#ac88fb" d="M174 160C174 117 266 117 266 74"/>
+                      <path data-line="price" stroke="#ad88fb" d="M174 160C174 198 70 198 70 236"/>
+                      <path data-line="next" stroke="#b08cff" d="M174 160C174 226 190 226 190 292"/>
+                      <path data-release stroke="#4dc2f0" stroke-dasharray="3 5" d="M174 160C174 196 265 196 265 232"/>
+                    </g>
+                  </svg>
+                  <span class="node node--center" style="--x:175;--y:160">春の新プラン</span>
+                  <button type="button" class="node" data-topic="budget" style="--x:88;--y:56;--c:#8599ff">予算</button>
+                  <button type="button" class="node" data-topic="notice" style="--x:267;--y:74;--c:#ac88fb">告知の方法</button>
+                  <button type="button" class="node node--active" data-topic="price" style="--x:71;--y:236;--c:#ad88fb">料金</button>
+                  <button type="button" class="node" data-topic="next" style="--x:191;--y:292;--c:#b08cff">次回の予定</button>
+                  <span class="node node--leaving" data-release style="--x:264;--y:232;--c:#4dc2f0">公開日は3月1日</span>
+                  <span class="map__tag" data-release style="--x:271;--y:270">決定。一覧へ ↓</span>
+                </div>
+              </div>
+
+              <div class="app__side">
+                <p class="app__label"><b>決まったこと</b><span><span data-count>3</span>件</span></p>
+                <ul class="decided" data-decided aria-live="polite">
+                  <li class="is-new"><b>公開日は3月1日</b><span>24:02　たった今</span></li>
+                  <li><b>まず今のお客さま向けに出す</b><span>15:40　佐藤さんが確定</span></li>
+                  <li><b>申込みはWebフォームで受ける</b><span>08:12　高橋さんが確定</span></li>
+                </ul>
+                <div class="todo">
+                  <p>やること</p>
+                  <ul>
+                    <li><b>料金表の下書き</b><span>田中さん・金曜まで</span></li>
+                    <li><b>告知文の用意</b><span>鈴木さん・2月20日まで</span></li>
+                    <li><b>申込みフォームの作成</b><span>高橋さん・2月25日まで</span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="app__foot">
+              <p class="app__line"><b>佐藤さん</b><span>年払いは2か月分お得にしませんか。</span><time>24:18</time></p>
+              <ul class="app__waves" aria-hidden="true">
+                <li style="--w:250;--bg:#20263c;--bar:#86aeff"><i data-wave="16,8,7,9,4,3,9,14,8,9,14,9,3,4,9,7,9,16,12,4,8,4,4,7,14,12,4,12,10,4,4,9,10,4,14,14,6,6,4,6"></i><span>対象のお客さま</span></li>
+                <li style="--w:170;--bg:#20263c;--bar:#86ddff"><i data-wave="8,15,11,4,4,7,7,7,15,14,4,9,6,4,5,12,13,4,12,12,6,3,7,9,3,13"></i><span>申込み方法</span></li>
+                <li style="--w:330;--bg:#19234e;--bar:#86ddff"><i data-wave="5,13,12,5,4,7,8,5,14,15,6,7,6,4,4,11,14,7,10,13,7,3,6,10,6,11,16,10,5,6,4,4,9,15,11,6,12,8,3,5,11,10,6,15,13,5,5,4,7,5,14,15,5"></i><span>公開日</span></li>
+                <li style="--w:190;--bg:#7843eb;--bar:#d9ccff"><i data-wave="16,11,5,8,4,4,8,14,11,5,13,10,4,4,9,9,5,15,14,5,6,4,5,5,13,15,6,10,11,5"></i><span>料金</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- 図の話題を押したときの確認 -->
+          <div class="confirm" data-confirm hidden>
+            <small>決定の候補</small>
+            <b data-confirm-text></b>
+            <button type="button" class="confirm__ok">この内容で確定する</button>
+            <button type="button" class="confirm__cancel">まだ決めない</button>
+          </div>
+        </div>
+        <p class="try"><span>図の話題を押すと、確定する流れを試せます。</span><button type="button" data-reset hidden>最初の状態に戻す</button></p>
+      </div>
+    </section>
+
+    <!-- ========== 使い方 ========== -->
+    <section class="sec how" id="how" aria-labelledby="how-title">
+      <picture class="sec__bg"><source media="(max-width: 760px)" srcset="mist-how-sp.webp"><img src="mist-how-pc.webp" alt="" loading="lazy" decoding="async"></picture>
+      <div class="wrap">
+        <header class="head">
+          <p class="label" style="--c:#62d3ff">使い方</p>
+          <h2 id="how-title">録音を押したら、<br class="sp">いつも通り話すだけ</h2>
+          <p>手を動かすのは、決まった内容を確定するときだけ。<br class="sp">図づくりもメモも、まとまるんが進めます。</p>
+        </header>
+        <div class="how__rail" aria-hidden="true"><span>1</span><span>2</span><span>3</span></div>
+        <ol class="how__list">
+          <li class="card tile">
+            <div class="art art--dots tile__art" style="--glow:rgba(27,148,196,.34)" aria-hidden="true">
+              <div class="art__inner mini" data-fit="360" style="width:360px;height:320px">
+                <svg viewBox="0 0 360 320" fill="none" stroke="#4fc6f5" stroke-width="1.5">
+                  <path opacity=".8" d="M180 160C135 160 135 80 90 80M180 160C227.5 160 227.5 95 275 95M180 160C137.5 160 137.5 238 95 238"/>
+                  <path stroke-dasharray="3 5" d="M180 160C222.5 160 222.5 235 265 235"/>
+                  <path opacity=".45" d="M90 80C90 57 60 57 60 34M275 95C275 68.5 305 68.5 305 42M95 238C95 261.5 60 261.5 60 285"/>
+                </svg>
+                <span class="pill pill--main" style="--x:180;--y:160">新プラン</span>
+                <span class="pill" style="--x:90;--y:80">予算</span>
+                <span class="pill" style="--x:275;--y:95">告知</span>
+                <span class="pill" style="--x:95;--y:238">料金</span>
+                <span class="pill pill--new" style="--x:265;--y:235">公開日</span>
+                <span class="pill pill--leaf" style="--x:63;--y:32">10万円まで</span>
+                <span class="pill pill--leaf" style="--x:305;--y:42">メール</span>
+                <span class="pill pill--leaf" style="--x:62;--y:286">年払い</span>
+                <span class="bubble" style="--x:251;--y:284">「公開はいつにしますか」</span>
+              </div>
+            </div>
+            <h3>話すと、枝が増える</h3>
+            <p>話した内容が、話題ごとに分かれて並びます。</p>
+          </li>
+          <li class="card tile">
+            <div class="art art--dots tile__art" style="--glow:rgba(78,27,196,.34)" aria-hidden="true">
+              <div class="art__inner mini mini--violet" data-fit="360" style="width:360px;height:320px">
+                <svg viewBox="0 0 360 320" fill="none" stroke="#814ff5" stroke-width="1.5">
+                  <path opacity=".8" d="M180 40v75"/>
+                  <path opacity=".35" d="M180 40C120 40 120 95 60 95M180 40C240 40 240 95 300 95"/>
+                </svg>
+                <span class="pill" style="--x:180;--y:40">料金</span>
+                <span class="pill pill--leaf" style="--x:60;--y:96">予算</span>
+                <span class="pill pill--leaf" style="--x:300;--y:96">告知</span>
+                <div class="candidate"><small>決定の候補</small><b>月額は3,000円</b><span>この内容で確定する</span></div>
+                <svg class="cursor" viewBox="0 0 26 30"><path d="M2 2v21l6-5 4 9 5-2-4-9h8z" fill="#f3eeff" stroke="#040409" stroke-width="1.5"/></svg>
+              </div>
+            </div>
+            <h3>結論が出ると、色が変わる</h3>
+            <p>「それでいきましょう」などの発言を拾って、決定候補を出します。確定するのは参加者です。</p>
+          </li>
+          <li class="card tile">
+            <div class="art art--dots tile__art" style="--glow:rgba(35,144,188,.34)" aria-hidden="true">
+              <div class="art__inner mini" data-fit="360" style="width:360px;height:320px">
+                <svg viewBox="0 0 360 320" fill="none" stroke="#45bceb" stroke-width="1.5">
+                  <path d="M180 92C125 92 125 44 70 44M180 92C235 92 235 44 290 44"/>
+                  <path opacity=".55" d="M180 92v30"/>
+                  <path stroke="#8cdaf9" d="M180 166v28M174 188l6 7 6-7"/>
+                </svg>
+                <span class="pill pill--main" style="--x:180;--y:92">新プラン</span>
+                <span class="pill" style="--x:70;--y:44">予算</span>
+                <span class="pill" style="--x:290;--y:44">告知</span>
+                <span class="pill pill--done" style="--x:180;--y:141">月額は3,000円</span>
+                <div class="listbox"><small>決まったこと</small><p>✓　月額は3,000円</p><p>✓　公開日は3月1日</p></div>
+              </div>
+            </div>
+            <h3>決まると、図から消える</h3>
+            <p>確定した話は「決まったこと」へ。<br class="pc">図に残るのは、まだ決まっていない話だけです。</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ========== 会議が終わった後 ========== -->
+    <section class="sec after" aria-labelledby="after-title">
+      <picture class="sec__bg"><source media="(max-width: 760px)" srcset="mist-after-sp.webp"><img src="mist-after-pc.webp" alt="" loading="lazy" decoding="async"></picture>
+      <div class="wrap">
+        <header class="head">
+          <p class="label" style="--c:#8a9dff">会議が終わったら</p>
+          <h2 id="after-title">会議を閉じたとき、<br class="sp">議事録は<br class="sp">もうできている</h2>
+          <p>清書して、確認して回る作業がなくなります。<br class="sp">目を通して、送るだけです。</p>
+        </header>
+        <div class="after__grid">
+          <div class="compare card">
+            <div class="compare__head" aria-hidden="true"><span></span><span>いつものやり方</span><span>まとまるんを使うと</span></div>
+            <div class="compare__row">
+              <h3>終わった<br class="pc">直後</h3>
+              <p class="compare__old"><small>いつものやり方</small>メモを見返して、<br class="pc">決まったことを思い出す</p>
+              <p class="compare__new"><small>まとまるんを使うと</small>決定事項とやることの<br>一覧が、もうできている</p>
+            </div>
+            <div class="compare__row">
+              <h3>その日の<br class="pc">午後</h3>
+              <p class="compare__old"><small>いつものやり方</small>議事録を清書して、<br class="pc">確認のお願いを送る</p>
+              <p class="compare__new"><small>まとまるんを使うと</small>目を通して、<br>リンクを送れば共有は完了</p>
+            </div>
+            <div class="compare__row">
+              <h3>次の週の<br class="pc">会議</h3>
+              <p class="compare__old"><small>いつものやり方</small>「あれ、どうなりましたっけ」<br class="pc">から始まる</p>
+              <p class="compare__new"><small>まとまるんを使うと</small>残った話題から、<br>すぐに始められる</p>
+            </div>
+          </div>
+
+          <article class="minutes" aria-label="自動で作られる議事録の例">
+            <p class="minutes__tag">会議の終了と同時に作成</p>
+            <h3>春の新プラン打ち合わせ</h3>
+            <p class="minutes__meta">48分・参加者4人</p>
+            <div class="minutes__block" style="--c:#5ccaf5">
+              <h4>決まったこと <small>3件</small></h4>
+              <ul><li>公開日は3月1日</li><li>まず今のお客さま向けに出す</li><li>申込みはWebフォームで受ける</li></ul>
+            </div>
+            <div class="minutes__block" style="--c:#c0a2ff">
+              <h4>やること <small>3件</small></h4>
+              <ul><li>料金表の下書き<span>田中さん・金曜まで</span></li><li>告知文の用意<span>鈴木さん・2月20日まで</span></li><li>申込みフォームの作成<span>高橋さん・2月25日まで</span></li></ul>
+            </div>
+            <div class="minutes__block" style="--c:#8599ff">
+              <h4>次回に話すこと <small>2件</small></h4>
+              <ul><li>告知に使う予算</li><li>年払いの割引</li></ul>
+            </div>
+            <button type="button" class="btn btn--primary" data-demo>リンクを送る</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 機能 ========== -->
+    <section class="sec features" id="features" aria-labelledby="features-title">
+      <picture class="sec__bg"><source media="(max-width: 760px)" srcset="mist-features-sp.webp"><img src="mist-features-pc.webp" alt="" loading="lazy" decoding="async"></picture>
+      <div class="wrap">
+        <header class="head head--split">
+          <div>
+            <p class="label" style="--c:#b49cff">機能</p>
+            <h2 id="features-title">あとで「なんで？」と<br>聞かれても、<br class="sp">すぐ答えられる</h2>
+          </div>
+          <p>消えた話題も、決まった理由も、<br>音声と一緒に残っています。</p>
+        </header>
+
+        <ul class="bento">
+          <li class="card tile bento__wide">
+            <div class="art art--dots tile__art replay" style="--glow:rgba(27,148,196,.34)" aria-hidden="true">
+              <div class="replay__map">
+                <svg viewBox="0 0 360 200" fill="none" stroke="#4fc6f5" stroke-width="1.5"><path d="M156 72h62M301 91l19 22"/><path opacity=".55" d="M106 90C106 118 53 118 53 147"/></svg>
+                <span class="pill pill--main" style="--x:112;--y:72">新プラン</span><i></i><span class="pill pill--new" style="--x:281;--y:72">公開日は3月1日</span><span class="pill replay__side" style="--x:53;--y:165">予算</span>
+              </div>
+              <div class="replay__player">
+                <p class="replay__top"><span class="replay__play"></span><b>23:41 から再生</b><time>0:12 / 0:48</time></p>
+                <i class="replay__wave" data-wave="4,23,35,35,25,11,6,6,8,16,18,10,14,31,41,39,26,7,18,25,23,14,6,4,11,22,29,28,15,13,31,40,37,24,8,11,13,7,8,10,4,18,32,39,34,18,10,27,33,28,17,6,5,8,17,22,19,6,20,36,42,35,19,7,19,21,14,6,6,7,19,30,34,27" data-played="19"></i>
+                <p>高橋さん：準備を考えると、3月1日なら無理なく間に合います。</p>
+                <p class="replay__sub">佐藤さん：では、3月1日でいきましょう。</p>
+              </div>
+            </div>
+            <h3>図を押すと、<br class="sp">その場面の音声が聞ける</h3>
+            <p>「なんでこうなったんだっけ」は、話題を押せば解決します。<br class="pc">その場面の音声と文字起こしが、すぐに開きます。</p>
+          </li>
+          <li class="card tile bento__narrow">
+            <div class="art art--dots tile__art undo" style="--glow:rgba(78,27,196,.34)" aria-hidden="true">
+              <ul>
+                <li class="is-new"><p><b>公開日は3月1日</b><span>24:02 に確定</span></p><i>戻す</i></li>
+                <li><p><b>まず今のお客さま向けに出す</b><span>15:40 に確定</span></p><i>戻す</i></li>
+                <li><p><b>申込みはWebフォームで受ける</b><span>08:12 に確定</span></p><i>戻す</i></li>
+              </ul>
+            </div>
+            <h3>話が変われば、いつでも戻せる</h3>
+            <p>「戻す」を押すと、図の元の位置に戻ります。<br class="pc">確定は、気軽に押して大丈夫です。</p>
+          </li>
+          <li class="card tile">
+            <div class="art art--dots tile__art tasks" style="--glow:rgba(35,144,188,.34)">
+              <ul>
+                <li><label><input type="checkbox" checked><span>料金表の下書き</span><small>田中・金曜</small></label></li>
+                <li><label><input type="checkbox"><span>告知文の用意</span><small>鈴木・2/20</small></label></li>
+                <li><label><input type="checkbox"><span>申込みフォーム</span><small>高橋・2/25</small></label></li>
+              </ul>
+            </div>
+            <h3>「誰が、いつまでに」も一覧に</h3>
+            <p>担当と期限を会話から拾って並べます。<br class="pc">会議のあとに書き出し直す必要はありません。</p>
+          </li>
+          <li class="card tile">
+            <div class="art art--dots tile__art share" style="--glow:rgba(27,55,196,.34)">
+              <div>
+                <small>共有用のリンク</small>
+                <p><span data-copy-text>matomarun.example/m/4k2x</span><button type="button" data-copy>コピー</button></p>
+                <small>見られる人：招待した人のみ</small>
+              </div>
+            </div>
+            <h3>欠席者には、URLを送るだけ</h3>
+            <p>招待した人は、ブラウザで内容を確認できます。<br class="pc">あらためて説明する時間が減ります。</p>
+          </li>
+          <li class="card tile">
+            <div class="art art--dots tile__art anywhere" style="--glow:rgba(81,32,191,.34)" aria-hidden="true">
+              <div class="anywhere__inner">
+                <svg viewBox="0 0 386 260" fill="none" stroke="#ac8afb">
+                  <circle cx="193" cy="130" r="46" opacity=".8"/><circle cx="193" cy="130" r="78" opacity=".45"/><circle cx="193" cy="130" r="112" opacity=".22"/><circle cx="193" cy="130" r="148" opacity=".1"/>
+                </svg>
+                <span class="anywhere__mic"><svg viewBox="0 0 52 52" fill="none" stroke="#fff" stroke-width="3.46" stroke-linecap="round"><rect x="19.47" y="6.48" width="12.98" height="23.8" rx="6.49"/><path d="M11.89 24.87c0 7.79 6.28 14.07 14.07 14.07s14.06-6.28 14.06-14.07M25.96 38.94v6.49m-6.49 0h12.98"/></svg></span>
+                <span class="pill" style="left:22%;top:21%">オンライン会議</span>
+                <span class="pill" style="left:83.5%;top:46%">会議室</span>
+                <span class="pill" style="left:28.6%;top:82%">外出先</span>
+              </div>
+            </div>
+            <h3>オンラインでも、対面でも</h3>
+            <p>パソコンやスマホのマイクで録音します。<br class="pc">会議室でも、外出先でも使えます。</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========== 導入効果 ========== -->
+    <section class="sec results" id="results" aria-labelledby="results-title">
+      <picture class="sec__bg"><source media="(max-width: 760px)" srcset="mist-results-sp.webp"><img src="mist-results-pc.webp" alt="" loading="lazy" decoding="async"></picture>
+      <div class="wrap">
+        <header class="head">
+          <p class="label" style="--c:#5cc6f0">導入効果</p>
+          <h2 id="results-title">議事録づくりの38分が、<br class="sp">6分になる</h2>
+          <p>清書や確認の手間が減り、<br class="sp">会議そのものも短くなっています。</p>
+        </header>
+        <div class="results__grid">
+          <div class="card compare-bars">
+            <p class="results__label">導入した会社の平均</p>
+            <dl>
+              <div>
+                <dt>議事録をつくる時間（1回）<b>84%減</b></dt>
+                <dd class="bar bar--before" style="--w:1"><span>導入前</span><i></i><em>38分</em></dd>
+                <dd class="bar" style="--w:.158"><span>導入後</span><i></i><em>6分</em></dd>
+              </div>
+              <div>
+                <dt>会議の長さ（1回）<b>17%減</b></dt>
+                <dd class="bar bar--before" style="--w:1"><span>導入前</span><i></i><em>58分</em></dd>
+                <dd class="bar" style="--w:.828"><span>導入後</span><i></i><em>48分</em></dd>
+              </div>
+              <div>
+                <dt>会議後の確認の連絡（週）<b>72%減</b></dt>
+                <dd class="bar bar--before" style="--w:1"><span>導入前</span><i></i><em>7.4件</em></dd>
+                <dd class="bar" style="--w:.284"><span>導入後</span><i></i><em>2.1件</em></dd>
+              </div>
+            </dl>
+          </div>
+          <div class="card estimate">
+            <p class="results__label">試算してみると</p>
+            <h3>8人のチームで、週3回の<br>定例会議がある場合</h3>
+            <dl>
+              <div><dt>議事録をつくる時間<small>32分 × 3回 × 4週</small></dt><dd>6.4時間</dd></div>
+              <div><dt>会議に使う時間<small>10分 × 8人 × 3回 × 4週</small></dt><dd>16時間</dd></div>
+              <div><dt>金額にすると<small>22.4時間 × 時給3,000円</small></dt><dd>67,200円</dd></div>
+              <div class="estimate__minus"><dt>利用料金<small>2,980円 × 録音する人3人</small></dt><dd>−8,940円</dd></div>
+            </dl>
+            <p class="estimate__total"><span>利用料を引いても、毎月</span><b>58,260<small>円分</small></b></p>
+          </div>
+        </div>
+        <p class="note">※導入した会社の数値と試算の前提は、デモ用の架空の値です。1か月を4週として計算しています。</p>
+      </div>
+    </section>
+
+    <!-- ========== 活用場面 ========== -->
+    <section class="sec cases" aria-labelledby="cases-title">
+      <picture class="sec__bg"><source media="(max-width: 760px)" srcset="mist-cases-sp.webp"><img src="mist-cases-pc.webp" alt="" loading="lazy" decoding="async"></picture>
+      <div class="wrap">
+        <header class="head">
+          <p class="label" style="--c:#8599ff">活用場面</p>
+          <h2 id="cases-title">決めることが多い<br class="sp">会議ほど、役に立つ</h2>
+        </header>
+        <ul class="cases__list">
+          <li class="card case" style="--c:#86b4ff;--result:#7fc4ff">
+            <div class="case__art" style="--glow:rgba(27,73,196,.4)" aria-hidden="true"><svg viewBox="0 0 383 210" fill="none"><path d="M60 105C60.6 105 61.3 104.9 62.0 104.9M250 30C249.3 30 248.6 30.0 247.9 30.0M67.1 104.8C68.4 104.7 69.8 104.6 71.1 104.5M76.1 104.1C77.5 103.9 78.8 103.7 80.1 103.6M85.1 102.7C86.5 102.5 87.8 102.2 89.1 101.9M94.0 100.7C95.3 100.3 96.6 99.9 97.9 99.5M102.6 97.9C103.9 97.5 105.2 97.0 106.4 96.5M111.0 94.4C112.3 93.9 113.5 93.3 114.7 92.7M119.1 90.3C120.3 89.6 121.5 88.9 122.6 88.3M126.9 85.6C128.0 84.8 129.1 84.1 130.3 83.3M134.4 80.4C135.5 79.6 136.6 78.8 137.6 78.0M141.7 74.9C142.7 74.1 143.8 73.3 144.8 72.5M148.8 69.3C149.9 68.5 150.9 67.7 152.0 66.8M156.0 63.7C157.0 62.9 158.1 62.1 159.2 61.2M163.2 58.2C164.3 57.4 165.4 56.6 166.5 55.9M170.7 53.0C171.8 52.2 172.9 51.5 174.0 50.8M178.3 48.1C179.5 47.5 180.7 46.8 181.9 46.1M186.3 43.8C187.5 43.2 188.7 42.6 190.0 42.0M194.6 40.0C195.8 39.5 197.1 39.0 198.3 38.5M203.1 36.8C204.4 36.4 205.7 36.0 207.0 35.6M211.8 34.3C213.1 34.0 214.5 33.7 215.8 33.4M220.7 32.4C222.0 32.2 223.4 31.9 224.8 31.7M229.7 31.1C231.1 30.9 232.4 30.8 233.8 30.7M238.8 30.3C240.1 30.2 241.5 30.1 242.8 30.1" stroke-width="1.4" stroke="#4F83F5" stroke-opacity="0.3"/><path d="M261 30C261 32.7 258.7 35 256 35C253.2 35 251 32.7 251 30C251 27.2 253.2 25 256 25C258.7 25 261 27.2 261 30Z" stroke="#4F83F5" stroke-opacity="0.6"/><path d="M316 26H280C277.7 26 276 27.7 276 30C276 32.2 277.7 34 280 34H316C318.2 34 320 32.2 320 30C320 27.7 318.2 26 316 26Z" fill="#1A2242"/><path d="M60 105C60.6 105 61.3 104.9 62.0 104.9M250 60C249.3 60 248.6 60.0 247.9 60.0M67.0 104.9C68.3 104.8 69.6 104.8 71.0 104.7M75.9 104.4C77.3 104.3 78.6 104.2 79.9 104.1M84.9 103.6C86.2 103.5 87.5 103.3 88.8 103.2M93.7 102.4C95.1 102.2 96.4 102.0 97.7 101.7M102.5 100.8C103.8 100.5 105.1 100.2 106.4 99.8M111.2 98.6C112.5 98.2 113.8 97.8 115.1 97.5M119.8 95.9C121.1 95.5 122.3 95.0 123.5 94.6M128.2 92.8C129.4 92.3 130.7 91.8 131.9 91.3M136.5 89.3C137.7 88.8 138.9 88.2 140.1 87.7M144.6 85.6C145.8 85.0 147.0 84.4 148.2 83.9M152.7 81.7C153.9 81.2 155.1 80.6 156.3 80.0M160.8 78.0C162.0 77.4 163.3 76.9 164.5 76.4M169.1 74.4C170.3 73.9 171.5 73.4 172.8 72.9M177.4 71.2C178.7 70.7 179.9 70.3 181.2 69.9M185.9 68.4C187.2 68.0 188.5 67.6 189.8 67.2M194.6 66.0C195.8 65.7 197.1 65.4 198.5 65.1M203.4 64.0C204.6 63.8 205.9 63.5 207.2 63.3M212.2 62.5C213.5 62.3 214.8 62.1 216.1 62.0M221.0 61.4C222.4 61.2 223.7 61.1 225.0 61.0M230.0 60.6C231.3 60.5 232.6 60.4 234.0 60.4M238.9 60.1C240.3 60.1 241.6 60.1 242.9 60.0" stroke-width="1.4" stroke="#4F83F5" stroke-opacity="0.3"/><path d="M261 60C261 62.7 258.7 65 256 65C253.2 65 251 62.7 251 60C251 57.2 253.2 55 256 55C258.7 55 261 57.2 261 60Z" stroke="#4F83F5" stroke-opacity="0.6"/><path d="M316 56H280C277.7 56 276 57.7 276 60C276 62.2 277.7 64 280 64H316C318.2 64 320 62.2 320 60C320 57.7 318.2 56 316 56Z" fill="#1A2242"/><path d="M60 105C60.6 105 61.3 104.9 62.0 104.9M250 90C249.3 90 248.6 90.0 247.9 90.0M67.0 104.9C68.4 104.9 69.8 104.9 71.1 104.9M76.1 104.8C77.5 104.7 78.9 104.7 80.2 104.7M85.2 104.5C86.6 104.4 87.9 104.4 89.2 104.3M94.3 104.1C95.7 104.0 97.0 103.9 98.3 103.8M103.4 103.5C104.7 103.4 106.1 103.3 107.4 103.2M112.4 102.7C113.8 102.6 115.1 102.5 116.4 102.3M121.4 101.7C122.8 101.6 124.1 101.4 125.5 101.3M130.5 100.6C131.8 100.4 133.1 100.2 134.4 100.0M139.4 99.3C140.8 99.1 142.1 98.9 143.4 98.7M148.4 97.9C149.7 97.7 151.1 97.5 152.4 97.3M157.4 96.5C158.7 96.3 160.0 96.1 161.4 95.9M166.4 95.1C167.7 95.0 169.0 94.8 170.4 94.6M175.4 93.9C176.7 93.8 178.0 93.6 179.4 93.5M184.4 92.9C185.7 92.8 187.0 92.6 188.4 92.5M193.4 92.1C194.7 91.9 196.1 91.8 197.5 91.7M202.5 91.4C203.8 91.3 205.1 91.2 206.5 91.1M211.6 90.8C212.9 90.8 214.2 90.7 215.6 90.6M220.6 90.4C222.0 90.4 223.3 90.4 224.7 90.3M229.7 90.2C231.0 90.1 232.4 90.1 233.8 90.1M238.8 90.0C240.1 90.0 241.5 90.0 242.8 90.0" stroke-width="1.4" stroke="#4F83F5" stroke-opacity="0.3"/><path d="M261 90C261 92.7 258.7 95 256 95C253.2 95 251 92.7 251 90C251 87.2 253.2 85 256 85C258.7 85 261 87.2 261 90Z" stroke="#4F83F5" stroke-opacity="0.6"/><path d="M316 86H280C277.7 86 276 87.7 276 90C276 92.2 277.7 94 280 94H316C318.2 94 320 92.2 320 90C320 87.7 318.2 86 316 86Z" fill="#1A2242"/><path d="M60 105C150 105 150 120 250 120" stroke-width="1.4" stroke="#4F83F5" stroke-opacity="0.9"/><path d="M256 126C259.3 126 262 123.3 262 120C262 116.6 259.3 114 256 114C252.6 114 250 116.6 250 120C250 123.3 252.6 126 256 126Z" fill="#86B4FF"/><path d="M342 116H280C277.7 116 276 117.7 276 120C276 122.2 277.7 124 280 124H342C344.2 124 346 122.2 346 120C346 117.7 344.2 116 342 116Z" fill="#3E71F0"/><path d="M60 105C150 105 150 150 250 150" stroke-width="1.4" stroke="#4F83F5" stroke-opacity="0.9"/><path d="M256 156C259.3 156 262 153.3 262 150C262 146.6 259.3 144 256 144C252.6 144 250 146.6 250 150C250 153.3 252.6 156 256 156Z" fill="#86B4FF"/><path d="M342 146H280C277.7 146 276 147.7 276 150C276 152.2 277.7 154 280 154H342C344.2 154 346 152.2 346 150C346 147.7 344.2 146 342 146Z" fill="#3E71F0"/><path d="M60 105C150 105 150 180 250 180" stroke-width="1.4" stroke="#4F83F5" stroke-opacity="0.9"/><path d="M256 186C259.3 186 262 183.3 262 180C262 176.6 259.3 174 256 174C252.6 174 250 176.6 250 180C250 183.3 252.6 186 256 186Z" fill="#86B4FF"/><path d="M342 176H280C277.7 176 276 177.7 276 180C276 182.2 277.7 184 280 184H342C344.2 184 346 182.2 346 180C346 177.7 344.2 176 342 176Z" fill="#3E71F0"/><path d="M60 127C72.1 127 82 117.1 82 105C82 92.8 72.1 83 60 83C47.8 83 38 92.8 38 105C38 117.1 47.8 127 60 127Z" fill="#3E71F0" fill-opacity="0.2"/><path d="M60 116C66.0 116 71 111.0 71 105C71 98.9 66.0 94 60 94C53.9 94 49 98.9 49 105C49 111.0 53.9 116 60 116Z" fill="#3E71F0"/></svg></div>
+            <div class="case__body">
+              <h3>チームの定例会議</h3>
+              <p>終わった議題から消えていくので、残り時間の使い道をその場で決められます。</p>
+              <ul><li><b>決定</b>担当は鈴木さんに交代</li><li><b>決定</b>次回は第2火曜に変更</li></ul>
+              <dl><dt>モデル例：18人の制作会社</dt><dd><span>会議の長さ</span><strong>60分 → 45分</strong></dd></dl>
+            </div>
+          </li>
+          <li class="card case" style="--c:#aa86ff;--result:#cdaeff">
+            <div class="case__art" style="--glow:rgba(78,27,196,.4)" aria-hidden="true"><svg viewBox="0 0 383 210" fill="none"><path d="M192 105C161.3 81.6 130.6 70 100 70" stroke-width="1.4" stroke="#814FF5" stroke-opacity="0.7"/><path d="M100 100C116.5 100 130 86.5 130 70C130 53.4 116.5 40 100 40C83.4 40 70 53.4 70 70C70 86.5 83.4 100 100 100Z" fill="#733EF0" fill-opacity="0.1"/><path d="M100 78C104.4 78 108 74.4 108 70C108 65.5 104.4 62 100 62C95.5 62 92 65.5 92 70C92 74.4 95.5 78 100 78Z" fill="#733EF0"/><path d="M100 69.9L130.1 58.6" stroke-width="1.4" stroke="#814FF5" stroke-opacity="0.4"/><path d="M130.1 61.6C131.8 61.6 133.1 60.3 133.1 58.6C133.1 57.0 131.8 55.6 130.1 55.6C128.5 55.6 127.1 57.0 127.1 58.6C127.1 60.3 128.5 61.6 130.1 61.6Z" fill="#AA86FF"/><path d="M100 70L144.5 86.2" stroke-width="1.4" stroke="#814FF5" stroke-opacity="0.4"/><path d="M144.5 90.2C146.7 90.2 148.5 88.4 148.5 86.2C148.5 84.0 146.7 82.2 144.5 82.2C142.2 82.2 140.5 84.0 140.5 86.2C140.5 88.4 142.2 90.2 144.5 90.2Z" fill="#AA86FF"/><path d="M100 70L100.1 113.2" stroke-width="1.4" stroke="#814FF5" stroke-opacity="0.4"/><path d="M100.1 116.2C101.7 116.2 103.1 114.8 103.1 113.2C103.1 111.5 101.7 110.2 100.1 110.2C98.4 110.2 97.1 111.5 97.1 113.2C97.1 114.8 98.4 116.2 100.1 116.2Z" fill="#AA86FF"/><path d="M100 70L69.6 81.1" stroke-width="1.4" stroke="#814FF5" stroke-opacity="0.4"/><path d="M69.6 85.1C71.8 85.1 73.6 83.3 73.6 81.1C73.6 78.9 71.8 77.1 69.6 77.1C67.4 77.1 65.6 78.9 65.6 81.1C65.6 83.3 67.4 85.1 69.6 85.1Z" fill="#AA86FF"/><path d="M100 70.0L55.7 53.4" stroke-width="1.4" stroke="#814FF5" stroke-opacity="0.4"/><path d="M55.7 56.4C57.3 56.4 58.7 55.1 58.7 53.4C58.7 51.8 57.3 50.4 55.7 50.4C54.0 50.4 52.7 51.8 52.7 53.4C52.7 55.1 54.0 56.4 55.7 56.4Z" fill="#AA86FF"/><path d="M100 69.9L100.4 26.8" stroke-width="1.4" stroke="#814FF5" stroke-opacity="0.4"/><path d="M100.4 30.8C102.6 30.8 104.4 29.0 104.4 26.8C104.4 24.5 102.6 22.8 100.4 22.8C98.2 22.8 96.4 24.5 96.4 26.8C96.4 29.0 98.2 30.8 100.4 30.8Z" fill="#AA86FF"/><path d="M192 105C224.6 76.3 257.3 62 290 62" stroke-width="1.4" stroke="#814FF5" stroke-opacity="0.7"/><path d="M290 92C306.5 92 320 78.5 320 62C320 45.4 306.5 32 290 32C273.4 32 260 45.4 260 62C260 78.5 273.4 92 290 92Z" fill="#733EF0" fill-opacity="0.1"/><path d="M290 70C294.4 70 298 66.4 298 62C298 57.5 294.4 54 290 54C285.5 54 282 57.5 282 62C282 66.4 285.5 70 290 70Z" fill="#733EF0"/><path d="M290 62L309.6 80.5" stroke-width="1.4" stroke="#814FF5" stroke-opacity="0.4"/><path d="M309.6 83.5C311.3 83.5 312.6 82.1 312.6 80.5C312.6 78.8 311.3 77.5 309.6 77.5C308.0 77.5 306.6 78.8 306.6 80.5C306.6 82.1 308.0 83.5 309.6 83.5Z" fill="#AA86FF"/><path d="M290 62L267.5 91.4" stroke-width="1.4" stroke="#814FF5" stroke-opacity="0.4"/><path d="M267.5 95.4C269.7 95.4 271.5 93.7 271.5 91.4C271.5 89.2 269.7 87.4 267.5 87.4C265.3 87.4 263.5 89.2 263.5 91.4C263.5 93.7 265.3 95.4 267.5 95.4Z" fill="#AA86FF"/><path d="M290 62L222.6 64.9" stroke-width="1.4" stroke="#814FF5" stroke-opacity="0.4"/><path d="M222.6 67.9C224.3 67.9 225.6 66.5 225.6 64.9C225.6 63.2 224.3 61.9 222.6 61.9C221 61.9 219.6 63.2 219.6 64.9C219.6 66.5 221 67.9 222.6 67.9Z" fill="#AA86FF"/><path d="M290 61.9L270.5 43.3" stroke-width="1.4" stroke="#814FF5" stroke-opacity="0.4"/><path d="M270.5 47.3C272.7 47.3 274.5 45.5 274.5 43.3C274.5 41.1 272.7 39.3 270.5 39.3C268.3 39.3 266.5 41.1 266.5 43.3C266.5 45.5 268.3 47.3 270.5 47.3Z" fill="#AA86FF"/><path d="M290 61.9L312.8 32.6" stroke-width="1.4" stroke="#814FF5" stroke-opacity="0.4"/><path d="M312.8 35.6C314.4 35.6 315.8 34.2 315.8 32.6C315.8 30.9 314.4 29.6 312.8 29.6C311.1 29.6 309.8 30.9 309.8 32.6C309.8 34.2 311.1 35.6 312.8 35.6Z" fill="#AA86FF"/><path d="M290 61.9L357.3 59.4" stroke-width="1.4" stroke="#814FF5" stroke-opacity="0.4"/><path d="M357.3 63.4C359.5 63.4 361.3 61.6 361.3 59.4C361.3 57.2 359.5 55.4 357.3 55.4C355.1 55.4 353.3 57.2 353.3 59.4C353.3 61.6 355.1 63.4 357.3 63.4Z" fill="#AA86FF"/><path d="M192 105C196.3 141.6 200.6 160 205 160" stroke-width="1.4" stroke="#814FF5" stroke-opacity="0.7"/><path d="M205 190C221.5 190 235 176.5 235 160C235 143.4 221.5 130 205 130C188.4 130 175 143.4 175 160C175 176.5 188.4 190 205 190Z" fill="#733EF0" fill-opacity="0.1"/><path d="M205 168C209.4 168 213 164.4 213 160C213 155.5 209.4 152 205 152C200.5 152 197 155.5 197 160C197 164.4 200.5 168 205 168Z" fill="#733EF0"/><path d="M205 160L180.5 143.9" stroke-width="1.4" stroke="#814FF5" stroke-opacity="0.4"/><path d="M180.5 146.9C182.1 146.9 183.5 145.6 183.5 143.9C183.5 142.3 182.1 140.9 180.5 140.9C178.8 140.9 177.5 142.3 177.5 143.9C177.5 145.6 178.8 146.9 180.5 146.9Z" fill="#AA86FF"/><path d="M205 160L218.9 128.4" stroke-width="1.4" stroke="#814FF5" stroke-opacity="0.4"/><path d="M218.9 132.4C221.1 132.4 222.9 130.6 222.9 128.4C222.9 126.2 221.1 124.4 218.9 124.4C216.7 124.4 214.9 126.2 214.9 128.4C214.9 130.6 216.7 132.4 218.9 132.4Z" fill="#AA86FF"/><path d="M205 160L270.4 149.5" stroke-width="1.4" stroke="#814FF5" stroke-opacity="0.4"/><path d="M270.4 152.5C272.1 152.5 273.4 151.1 273.4 149.5C273.4 147.8 272.1 146.5 270.4 146.5C268.8 146.5 267.4 147.8 267.4 149.5C267.4 151.1 268.8 152.5 270.4 152.5Z" fill="#AA86FF"/><path d="M205 160L229.2 176.1" stroke-width="1.4" stroke="#814FF5" stroke-opacity="0.4"/><path d="M229.2 180.1C231.4 180.1 233.2 178.3 233.2 176.1C233.2 173.9 231.4 172.1 229.2 172.1C227.0 172.1 225.2 173.9 225.2 176.1C225.2 178.3 227.0 180.1 229.2 180.1Z" fill="#AA86FF"/><path d="M205 160L190.6 191.4" stroke-width="1.4" stroke="#814FF5" stroke-opacity="0.4"/><path d="M190.6 194.4C192.2 194.4 193.6 193.1 193.6 191.4C193.6 189.8 192.2 188.4 190.6 188.4C188.9 188.4 187.6 189.8 187.6 191.4C187.6 193.1 188.9 194.4 190.6 194.4Z" fill="#AA86FF"/><path d="M205 160L139.3 170.1" stroke-width="1.4" stroke="#814FF5" stroke-opacity="0.4"/><path d="M139.3 174.1C141.5 174.1 143.3 172.3 143.3 170.1C143.3 167.9 141.5 166.1 139.3 166.1C137.1 166.1 135.3 167.9 135.3 170.1C135.3 172.3 137.1 174.1 139.3 174.1Z" fill="#AA86FF"/><path d="M192 117C198.6 117 204 111.6 204 105C204 98.3 198.6 93 192 93C185.3 93 180 98.3 180 105C180 111.6 185.3 117 192 117Z" fill="#AA86FF"/></svg></div>
+            <div class="case__body">
+              <h3>企画のアイデア出し</h3>
+              <p>思いついた順に話しても、似た意見は近くにまとまります。出した案が埋もれません。</p>
+              <ul><li><b>決定</b>案は2つに絞る</li><li><b>決定</b>来週、試作を持ち寄る</li></ul>
+              <dl><dt>モデル例：7人の企画チーム</dt><dd><span>案をまとめる作業</span><strong>90分 → 20分</strong></dd></dl>
+            </div>
+          </li>
+          <li class="card case" style="--c:#869aff;--result:#8599ff">
+            <div class="case__art" style="--glow:rgba(27,55,196,.4)" aria-hidden="true">
+              <svg viewBox="0 0 383 210" fill="none">
+                <g stroke="#8b9df8" stroke-width="1.4"><path opacity=".7" d="M70 104.7C140 39.8 244 39.8 314 104.7M70 105C140 170 244 170 314 105"/><path opacity=".4" d="M70 105h244"/></g>
+                <g fill="#3e5bf0"><circle cx="70" cy="105" r="30" opacity=".18"/><circle cx="70" cy="105" r="18"/><circle cx="314" cy="105" r="30" opacity=".18"/><circle cx="314" cy="105" r="18"/></g>
+                <circle cx="192" cy="105" r="24" fill="#19234e" stroke="#869aff"/>
+                <path d="M181 106l8 8 15-17" stroke="#eef1ff" stroke-width="2"/>
+                <g fill="#869aff" font-size="11" font-weight="700" text-anchor="middle"><text x="70" y="156">自社</text><text x="314" y="156">お客さま</text></g>
+              </svg>
+            </div>
+            <div class="case__body">
+              <h3>お客さまとの打ち合わせ</h3>
+              <p>同じ画面を見ながら、その場で確認。帰ってからの「言った・言わない」を防ぎます。</p>
+              <ul><li><b>決定</b>納品は3月末</li><li><b>決定</b>次回までに原稿を共有</li></ul>
+              <dl><dt>モデル例：5人の営業チーム</dt><dd><span>確認の連絡（週）</span><strong>11件 → 3件</strong></dd></dl>
+            </div>
+          </li>
+        </ul>
+        <p class="note">※モデル例は、デモ用の架空の想定です。</p>
+      </div>
+    </section>
+
+    <!-- ========== 録音の同意 ========== -->
+    <section class="sec consent" aria-labelledby="consent-title">
+      <picture class="sec__bg"><source media="(max-width: 760px)" srcset="mist-consent-sp.webp"><img src="mist-consent-pc.webp" alt="" loading="lazy" decoding="async"></picture>
+      <div class="wrap consent__grid">
+        <div>
+          <p class="label" style="--c:#ad88fb">録音の同意</p>
+          <h2 id="consent-title">録音していることは、<br>参加者全員に表示します</h2>
+          <p class="consent__lead">社外の人との打ち合わせでも安心して使えるように、<br class="pc">会議の前と会議中の両方でお知らせします。</p>
+          <ul class="checks">
+            <li>参加する前に、録音することを画面で確認</li>
+            <li>会議中は「録音中」の表示が常に出る</li>
+            <li>一時停止は参加者の誰でもできる</li>
+            <li>録音データは、あとから削除できる</li>
+          </ul>
+        </div>
+        <div class="consent__art" aria-label="会議に参加する前に表示される確認画面の例">
+          <div class="consent__card card">
+            <span class="consent__dot" aria-hidden="true"></span>
+            <p class="consent__title">この会議は録音されます</p>
+            <p class="consent__meeting">春の新プラン打ち合わせ</p>
+            <p>音声と文字起こしは、招待された人だけが確認できます。保存期間は90日です。</p>
+            <span class="consent__yes">確認して参加する</span>
+            <span class="consent__no">参加しない</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== データの扱い ========== -->
+    <section class="sec data" aria-labelledby="data-title">
+      <picture class="sec__bg"><source media="(max-width: 760px)" srcset="mist-data-sp.webp"><img src="mist-data-pc.webp" alt="" loading="lazy" decoding="async"></picture>
+      <div class="wrap">
+        <header class="head">
+          <p class="label" style="--c:#5ec2e9">データの扱い</p>
+          <h2 id="data-title">音声と文字起こしは、<br class="sp">決めた人だけが開けます</h2>
+        </header>
+        <ul class="data__list">
+          <li class="card"><h3>通信と保存を暗号化</h3><p>送るときも、保存しておくときも暗号化します。</p></li>
+          <li class="card"><h3>AIの学習に使わない</h3><p>会議の音声と文字起こしは、<br class="pc">AIの学習に使いません。</p></li>
+          <li class="card"><h3>国内のサーバーに保存</h3><p>音声も文字起こしも、日本国内で保管します。</p></li>
+          <li class="card"><h3>期限が来たら自動で削除</h3><p>プランの保存期間を過ぎたデータは、<br class="pc">自動で消去されます。</p></li>
+          <li class="card"><h3>会議ごとに見る人を指定</h3><p>招待していない人は、<br class="pc">URLを知っていても開けません。</p></li>
+          <li class="card"><h3>操作の記録を確認</h3><p>誰がいつ開いたかを、管理者が確認できます。<br class="pc">（エンタープライズ）</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========== 料金 ========== -->
+    <section class="sec price" id="price" aria-labelledby="price-title" data-price="year">
+      <picture class="sec__bg"><source media="(max-width: 760px)" srcset="mist-price-sp.webp"><img src="mist-price-pc.webp" alt="" loading="lazy" decoding="async"></picture>
+      <div class="wrap">
+        <header class="head">
+          <p class="label" style="--c:#c2a6ff">料金</p>
+          <h2 id="price-title">料金がかかるのは、<br class="sp">録音する人だけ</h2>
+          <p>図を見るだけの人は何人でも無料。<span class="pc">8人のチームでも、</span><br class="sp">録音するのが3人なら<br class="sp">月<span data-year="8,940" data-month="10,740">8,940</span>円です（<span data-year="年払い" data-month="月払い">年払い</span>）。</p>
+        </header>
+        <div class="switch" role="group" aria-label="支払い方法">
+          <button type="button" data-billing="year" aria-pressed="true">年払い（約17%お得）</button>
+          <button type="button" data-billing="month" aria-pressed="false">月払い</button>
+        </div>
+
+        <ul class="plans">
+          <li class="plan card">
+            <h3>スターター</h3>
+            <p class="plan__for">まず1つのチームで使う</p>
+            <p class="plan__price"><b data-year="2,980" data-month="3,580">2,980</b><span>円</span><small>録音する人1人／月</small></p>
+            <p class="plan__note" data-year="年払いの場合。月払いは3,580円（3人から）" data-month="月払いの場合。年払いは2,980円（3人から）">年払いの場合。月払いは3,580円（3人から）</p>
+            <button type="button" class="btn btn--ghost" data-demo>14日間無料で試す</button>
+            <ul>
+              <li>録音は1人あたり月20時間まで</li><li>図・決定事項・やることの作成</li><li>録音の保存は90日間</li><li>図を見るだけの人は無料</li><li>メールでのサポート</li>
+            </ul>
+          </li>
+          <li class="plan plan--main">
+            <h3>ビジネス<em>おすすめ</em></h3>
+            <p class="plan__for">部門の会議全体で使う</p>
+            <p class="plan__price"><b data-year="4,980" data-month="5,980">4,980</b><span>円</span><small>録音する人1人／月</small></p>
+            <p class="plan__note" data-year="年払いの場合。月払いは5,980円（10人から）" data-month="月払いの場合。年払いは4,980円（10人から）">年払いの場合。月払いは5,980円（10人から）</p>
+            <button type="button" class="btn btn--primary" data-demo>14日間無料で試す</button>
+            <ul>
+              <li>録音時間は無制限</li><li>スターターの機能すべて</li><li>録音の保存は1年間</li><li>利用者と権限の管理</li><li>請求書払いに対応</li>
+            </ul>
+          </li>
+          <li class="plan card">
+            <h3>エンタープライズ</h3>
+            <p class="plan__for">全社で、管理まで任せたい</p>
+            <p class="plan__price"><b>20</b><span>万円〜</span><small>／月</small></p>
+            <p class="plan__note">50人以上の会社向け。個別にお見積もり</p>
+            <button type="button" class="btn btn--ghost" data-demo>相談する</button>
+            <ul>
+              <li>ビジネスの機能すべて</li><li>SSO（シングルサインオン）</li><li>操作の記録の確認</li><li>保存期間を自由に設定</li><li>専任の担当者</li>
+            </ul>
+          </li>
+        </ul>
+
+        <div class="table card">
+          <table>
+            <caption class="sr-only">プランの比較</caption>
+            <thead><tr><th scope="col"><span class="pc">比較する項目</span></th><th scope="col">スターター</th><th scope="col">ビジネス</th><th scope="col">エンター<br class="sp">プライズ</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">録音<span class="pc">できる</span>時間</th><td><span class="pc">1人あたり</span>月20時間</td><td>無制限</td><td>無制限</td></tr>
+              <tr><th scope="row"><span class="pc">録音の</span>保存期間</th><td>90日<span class="pc">間</span></td><td>1年<span class="pc">間</span></td><td>自由<span class="pc">に設定</span></td></tr>
+              <tr><th scope="row"><span class="pc">図を</span>見るだけの人</th><td><span class="pc">何人でも</span>無料</td><td><span class="pc">何人でも</span>無料</td><td><span class="pc">何人でも</span>無料</td></tr>
+              <tr><th scope="row"><span class="pc">利用者と</span>権限の管理</th><td class="no">―</td><td>○</td><td>○</td></tr>
+              <tr><th scope="row">SSO<span class="pc">（シングルサインオン）</span></th><td class="no">―</td><td class="no">―</td><td>○</td></tr>
+              <tr><th scope="row">操作の記録</th><td class="no">―</td><td class="no">―</td><td>○</td></tr>
+              <tr><th scope="row">サポート</th><td>メール</td><td><span class="pc">メール・</span>チャット</td><td>専任<span class="pc">の担当者</span></td></tr>
+              <tr><th scope="row">支払い<span class="pc">方法</span></th><td>カード</td><td><span class="pc">カード・</span>請求書<span class="sp">可</span></td><td>請求書</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note note--center">※表示は税抜です。希望があれば、初回の設定と社内説明会（150,000円）を承ります。デモサイトのため、料金とプラン内容は架空のものです。</p>
+      </div>
+    </section>
+
+    <!-- ========== 導入の流れ ========== -->
+    <section class="sec flow" aria-labelledby="flow-title">
+      <picture class="sec__bg"><source media="(max-width: 760px)" srcset="mist-flow-sp.webp"><img src="mist-flow-pc.webp" alt="" loading="lazy" decoding="async"></picture>
+      <div class="wrap">
+        <header class="head">
+          <p class="label" style="--c:#8599ff">導入の流れ</p>
+          <h2 id="flow-title">今日申し込めば、<br class="sp">次の会議から使える</h2>
+        </header>
+        <ol class="flow__list">
+          <li style="--c:#62d3ff"><p><b>01</b><span>約5分</span></p><h3>申し込む</h3><p>会社名とメールアドレスを入力すると、すぐに使い始められます。</p></li>
+          <li style="--c:#b08cff"><p><b>02</b><span>14日間</span></p><h3>無料で試す</h3><p>ビジネスプランの機能をすべて使えます。カードの登録は不要です。</p></li>
+          <li style="--c:#b392fc"><p><b>03</b><span>初回から</span></p><h3>いつもの会議で使う</h3><p>録音を始めるだけです。参加する人は、画面で録音を確認して参加します。</p></li>
+          <li style="--c:#8599ff"><p><b>04</b><span>期間の終わりに</span></p><h3>プランを決める</h3><p>人数とプランを選んで契約します。自動で有料にはなりません。</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ========== よくある質問 ========== -->
+    <section class="sec faq" id="faq" aria-labelledby="faq-title">
+      <picture class="sec__bg"><source media="(max-width: 760px)" srcset="mist-faq-sp.webp"><img src="mist-faq-pc.webp" alt="" loading="lazy" decoding="async"></picture>
+      <div class="wrap faq__grid">
+        <header>
+          <p class="label" style="--c:#86b4ff">よくある質問</p>
+          <h2 id="faq-title">始める前に、<br>よく聞かれること</h2>
+          <p>ここにない質問は、お問い合わせからお送りください。</p>
+        </header>
+        <div class="faq__list">
+          <details class="card" open><summary>会議中に操作は必要ですか？</summary><p>録音を始めれば、図は自動で作られます。操作するのは、決定の候補を確定するときだけです。</p></details>
+          <details class="card" open><summary>料金は、誰の分がかかりますか？</summary><p>録音を始める人の分だけです。図や決定事項を見るだけの人は、何人でも無料です。</p></details>
+          <details class="card" open><summary>自動で有料に切り替わりますか？</summary><p>切り替わりません。無料期間のあと、プランを選んで契約した場合にだけ料金がかかります。</p></details>
+          <details class="card" open><summary>決まっていない話まで消えませんか？</summary><p>自動では消えません。参加者が「確定する」を押した話題だけが消えます。消えたあとも元に戻せます。</p></details>
+          <details class="card" open><summary>相手に知らせずに録音できますか？</summary><p>できません。参加者全員の画面に、録音することと録音中であることを表示します。</p></details>
+          <details class="card"><summary>対面の会議でも使えますか？</summary><p>使えます。パソコンやスマホのマイクで録音するので、会議室でも外出先でも利用できます。</p></details>
+          <details class="card"><summary>途中で解約できますか？</summary><p>できます。解約の手続きは、管理画面から行えます。</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 最後の案内 ========== -->
+    <section class="sec cta" aria-labelledby="cta-title">
+      <picture class="sec__bg cta__still">
+        <source media="(max-width: 760px)" srcset="voice-cta-sp.webp">
+        <img src="voice-cta-pc.webp" alt="" loading="lazy" decoding="async">
+      </picture>
+      <canvas class="sec__canvas" data-scene="cta" aria-hidden="true"></canvas>
+      <div class="wrap">
+        <h2 id="cta-title">次の打ち合わせから、<br>「何が決まった？」を<br class="sp">なくそう</h2>
+        <p>14日間は無料で、カードの登録も要りません。<br>期間が終わっても、自動で有料にはなりません。</p>
+        <div class="cta__actions">
+          <button type="button" class="btn btn--primary" data-demo>14日間無料で試す</button>
+          <button type="button" class="btn btn--ghost" data-demo>資料をダウンロード</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer__top">
+        <a class="logo" href="#top"><svg aria-hidden="true"><use href="#logo-mark"/></svg><span>まとまるん</span></a>
+        <ul>
+          <li><button type="button" data-demo>利用規約</button></li>
+          <li><button type="button" data-demo>プライバシーポリシー</button></li>
+          <li><button type="button" data-demo>お問い合わせ</button></li>
+          <li><button type="button" data-demo>運営会社</button></li>
+        </ul>
+      </div>
+      <p>このサイトはNextSpringsが制作したデモです。サービス内容・料金・数値・導入例・人物は架空です（出典を示した調査データを除く）。</p>
+    </div>
+  </footer>
+
+  <dialog class="dialog" id="demo-dialog" aria-labelledby="demo-title">
+    <h2 id="demo-title">デモサイトです</h2>
+    <p>このサイトはNextSpringsが制作したデモのため、お申し込みやログインはできません。</p>
+    <form method="dialog"><button class="btn btn--primary">閉じる</button></form>
+  </dialog>
+
+  <script src="voice.js" defer></script>
+  <script src="runtime.js" defer></script>
+  <script src="main.js" defer></script>
+</body>
+</html>

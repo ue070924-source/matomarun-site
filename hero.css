@@ -1,0 +1,108 @@
+/* トップ画面
+   上段(.hero__area)に録音の球と話題の枝、下段(.hero__copy)に文章を置く。
+   話題の位置はFigmaの座標(PC: 1440×960 / スマホ: 390×960)で指定し、--u(1座標あたりの長さ)で拡大縮小する。 */
+
+.hero {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: flex; flex-direction: column;
+  height: clamp(640px, 100svh, min(1000px, max(640px, 85vw)));
+}
+
+.hero__still, .hero__canvas { position: absolute; pointer-events: none; }
+.hero__still { top: 0; left: 50%; z-index: -2; height: 100%; max-width: none; object-fit: cover; transform: translateX(-50%); }
+.hero__still img { width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.hero__canvas { inset: 0; z-index: -1; width: 100%; height: 100%; opacity: 0; transition: opacity 0.8s ease; }
+.hero__canvas.is-ready { opacity: 1; }
+
+.hero__area { position: relative; flex: 1; min-height: 0; container-type: size; }
+.hero__stage {
+  --u: min(100cqw / 1440, 100cqh / 622);
+  position: absolute; left: 50%; top: calc((100cqh - 622 * var(--u)) / 2);
+  width: calc(1440 * var(--u)); height: calc(960 * var(--u));
+  transform: translateX(-50%);
+}
+
+/* 録音中の表示 */
+.core { position: absolute; left: 50%; top: calc(368.6 / 960 * 100%); }
+.core__mic, .core__rec { position: absolute; left: 0; top: 0; }
+.core__mic { width: calc(52 * var(--u)); height: calc(52 * var(--u)); max-width: none; transform: translate(-50%, calc(-50% - 18.6 * var(--u))); filter: drop-shadow(0 0 10px rgba(190, 220, 255, 0.8)); }
+.core__rec {
+  display: flex; align-items: center; gap: 7px; white-space: nowrap;
+  padding: 3px 12px 3px 10px; border-radius: 99px; background: rgba(5, 9, 28, 0.5);
+  font-size: 11px; font-weight: 700; line-height: 1.5;
+  transform: translate(-50%, calc(-50% + 25 * var(--u)));
+}
+.rec-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--rec); box-shadow: 0 0 8px var(--rec); animation: blink 1.8s ease-in-out infinite; }
+@keyframes blink { 50% { opacity: 0.35; } }
+
+/* 話題の吹き出し */
+.topic {
+  position: absolute; left: calc(var(--x) / 1440 * 100%); top: calc(var(--y) / 960 * 100%);
+  display: flex; align-items: center; gap: 10px;
+  min-height: 38px; padding: 0 17px; border-radius: 99px; white-space: nowrap;
+  border: 1px solid color-mix(in srgb, var(--c) 60%, transparent);
+  background: rgba(19, 22, 40, 0.66);
+  font-size: 14px; font-weight: 700; line-height: 1.4;
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  transform: translate(22px, -50%);
+}
+.topic--left { transform: translate(calc(-100% - 22px), -50%); }
+.topic--done { padding-right: 8px; border-color: rgba(77, 194, 240, 0.95); background: rgba(15, 21, 42, 0.82); box-shadow: 0 0 22px rgba(77, 194, 240, 0.3); }
+.topic__badge { padding: 1px 9px; border-radius: 99px; background: var(--cyan); color: #0a0e20; font-size: 11px; }
+
+/* 文章 */
+.hero__copy { padding: 0 20px clamp(16px, 4.6svh, 44px); text-align: center; }
+.hero__eyebrow { font-size: 14px; font-weight: 700; line-height: 20px; color: #7dd1f2; }
+.hero__title {
+  margin-top: 8px;
+  font-family: var(--serif); font-weight: 600; line-height: 1.38; color: #f4f7ff;
+  font-size: clamp(28px, min(3.9vw, 6.6svh), 56px);
+  letter-spacing: 0.02em; white-space: nowrap;
+  text-shadow: 0 0 30px rgba(3, 5, 10, 0.7);
+}
+.hero__title em {
+  font-style: normal; text-shadow: none;
+  background: linear-gradient(90deg, #62d3ff, #a7a4ff 60%, #b596fc);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.hero__title span { display: inline-block; }
+/* 約物の空きを詰める */
+.hero__title i { font-style: normal; }
+.hero__title .k { margin-right: -0.22em; }
+.hero__title .open { margin-left: -0.3em; }
+.hero__lead { margin-top: clamp(8px, 1.8svh, 17px); font-size: clamp(14px, 1.4vw, 17px); font-weight: 500; line-height: 1.65; color: #ccd8f6; text-wrap: balance; }
+.hero__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: clamp(16px, 3.4svh, 32px); }
+.hero__note { margin-top: clamp(8px, 1.7svh, 16px); font-size: 12px; line-height: 20px; color: var(--text-soft); }
+
+/* タブレット幅：吹き出しを一回り小さくする */
+@media (max-width: 1100px) {
+  .topic { min-height: 32px; padding: 0 12px; gap: 7px; font-size: 12px; transform: translate(14px, -50%); }
+  .topic--left { transform: translate(calc(-100% - 14px), -50%); }
+  .topic--done { padding-right: 6px; }
+}
+
+/* スマホ */
+@media (max-width: 760px) {
+  .hero { height: auto; }
+  .hero__area { flex: none; height: calc(100vw * 525 / 390); max-height: 700px; }
+  .hero__stage { --u: min(100cqw / 390, 100cqh / 525); top: 0; width: calc(390 * var(--u)); }
+  .core { top: calc(305.3 / 960 * 100%); }
+  .core__mic { width: calc(39 * var(--u)); height: calc(39 * var(--u)); transform: translate(-50%, calc(-50% - 22.8 * var(--u))); }
+  .core__rec { font-size: 9px; padding: 3px 10px 3px 9px; gap: 5px; transform: translate(-50%, calc(-50% + 11 * var(--u))); }
+  .core__rec .rec-dot { width: 5px; height: 5px; }
+  .topic, .topic--left {
+    left: calc(var(--px) / 390 * 100%); top: calc(var(--py) / 960 * 100%);
+    min-height: 30px; padding: 0 13px; gap: 8px; font-size: 12px;
+    transform: translate(-50%, 11px);
+  }
+  .topic--above { transform: translate(-50%, calc(-100% - 11px)); }
+  .topic--done { padding-right: 5px; }
+  .topic__badge { font-size: 10px; }
+  .hero__copy { margin-top: 6px; padding-bottom: 28px; }
+  .hero__eyebrow { font-size: 11px; }
+  .hero__title { margin-top: 6px; font-size: clamp(30px, 8.7vw, 44px); }
+  .hero__title .pc { display: none; }
+  .hero__lead { margin-top: 12px; font-size: 14px; line-height: 1.85; }
+  .hero__actions { flex-direction: column; gap: 10px; margin-top: 18px; }
+  .hero__actions .btn { width: 100%; }
+}
